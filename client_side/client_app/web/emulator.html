@@ -2,278 +2,421 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>QuickGo · Device Preview</title>
+<meta name="description" content="QuickGo: E-commerce &amp; on-demand services. Live preview in a device frame.">
+<meta name="theme-color" content="#0B0C0E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
 :root{
-  --teal:#0F766E; --teal-lt:#13867C; --teal-dk:#0B5D57;
-  --stage:#0A0F0E; --panel:#0E1413; --line:rgba(255,255,255,.08);
-  --txt:#E8EDEC; --muted:#8A9795;
+  --accent:#0F766E; --accent-lt:#2FBFB0;
+  --status-bg:#0F766E; --status-fg:#ffffff; --bottom-bg:#ffffff;
+  --bg:#0B0C0E; --surface:#111214; --raised:#1A1B1E; --line:rgba(255,255,255,.07); --line-2:rgba(255,255,255,.12);
+  --txt:#EDEEF0; --txt-2:#B4B7BE; --muted:#7D818A;
+  --bar-h:56px; --panel-w:316px;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--stage);height:100vh;width:100vw;overflow:hidden;color:var(--txt)}
-.container{display:flex;height:100vh;width:100%;overflow:hidden}
+html,body{height:100%}
+body{
+  font:14px/1.45 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--txt);
+  height:100vh;height:100dvh;overflow:hidden;display:grid;grid-template-rows:var(--bar-h) minmax(0,1fr);
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent-lt);outline-offset:2px;border-radius:8px}
+.i{width:16px;height:16px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* ---------- SIDEBAR ---------- */
-.control-panel{
-  background:var(--panel);width:320px;height:100vh;padding:28px 24px;
-  border-right:1px solid var(--line);overflow-y:auto;flex-shrink:0;z-index:20;
-  scrollbar-width:thin;scrollbar-color:#2a3331 var(--panel);
+/* ---------- TOP BAR ---------- */
+.bar{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(max-content,1fr);align-items:center;gap:20px;
+  padding:0 14px 0 18px;border-bottom:1px solid var(--line);background:var(--surface);position:relative;z-index:30;
 }
-.app-logo{
-  width:46px;height:46px;background:var(--teal);border-radius:13px;
-  display:flex;align-items:center;justify-content:center;margin-bottom:14px;
-  color:#fff;font-size:19px;font-weight:700;letter-spacing:-.5px;
-  box-shadow:0 8px 24px -8px var(--teal);
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.logo{
+  width:32px;height:32px;border-radius:9px;flex-shrink:0;display:grid;place-items:center;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 80%,#fff),var(--accent) 55%);
+  color:#fff;font-weight:700;font-size:15px;letter-spacing:-.3px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 4px 14px -4px var(--accent);
 }
-.app-title{font-size:19px;font-weight:600;letter-spacing:-.2px}
-.app-sub{color:var(--muted);font-size:13px;margin-top:2px}
-.section-title{color:var(--muted);margin:28px 0 12px;font-size:11px;text-transform:uppercase;letter-spacing:1.4px;font-weight:600}
-.device-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.device-btn{
-  background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;
-  padding:11px 12px;cursor:pointer;color:#B9C4C2;display:flex;align-items:center;gap:9px;
-  font:500 13px/1 'Inter',sans-serif;transition:.18s;
-}
-.device-btn:hover{background:rgba(255,255,255,.08);color:#fff}
-.device-btn.active{background:var(--teal);border-color:var(--teal);color:#fff}
-.feature-list{list-style:none;color:#A8B4B2;font-size:13px;line-height:2.05}
-.feature-list i{color:var(--teal-lt);margin-right:9px;font-size:12px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:11px;color:#9FB0AD;border:1px solid var(--line);background:rgba(255,255,255,.03);padding:5px 9px;border-radius:999px}
-.panel-foot{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
-.panel-foot a{color:var(--teal-lt);text-decoration:none}
-.panel-foot a:hover{text-decoration:underline}
+.brand-text{display:flex;align-items:baseline;gap:10px;min-width:0}
+.brand h1{font-size:15px;font-weight:600;letter-spacing:-.2px;white-space:nowrap}
+.brand p{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 
-/* ---------- STAGE ---------- */
-.device-emulator{
-  flex:1;height:100vh;position:relative;overflow:hidden;
-  display:flex;justify-content:center;align-items:center;
+.seg{display:flex;gap:2px;padding:3px;border-radius:10px;background:#0D0E10;border:1px solid var(--line)}
+.seg button{
+  display:flex;align-items:center;gap:7px;white-space:nowrap;padding:6px 12px;border-radius:7px;
+  font-size:13px;font-weight:500;color:var(--muted);transition:color .15s,background .15s;
+}
+.seg button:hover{color:var(--txt)}
+.seg button[aria-pressed="true"]{background:var(--raised);color:var(--txt);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 1px 3px rgba(0,0,0,.5)}
+.seg button[aria-pressed="true"] .i{color:var(--accent-lt)}
+.seg .i{width:15px;height:15px}
+
+.actions{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.group{display:flex;align-items:center;gap:2px;padding:2px;border-radius:10px;border:1px solid var(--line);background:#0D0E10}
+.icon-btn{
+  width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--txt-2);transition:color .15s,background .15s;
+}
+.icon-btn:hover{background:rgba(255,255,255,.07);color:var(--txt)}
+.icon-btn:active{transform:translateY(1px)}
+.icon-btn[aria-pressed="true"]{background:rgba(255,255,255,.08);color:var(--txt)}
+.icon-btn .i{width:17px;height:17px}
+.icon-btn .i-fill{width:17px;height:17px;fill:currentColor}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 13px;border-radius:9px;white-space:nowrap;
+  background:var(--accent);color:#fff;font-size:13px;font-weight:600;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 2px rgba(0,0,0,.4);transition:filter .15s;
+}
+.btn-primary:hover{filter:brightness(1.12)}
+.btn-primary .i{width:15px;height:15px}
+.sep{width:1px;height:20px;background:var(--line-2);margin:0 4px}
+
+/* ---------- MAIN ---------- */
+.main{display:flex;min-height:0;position:relative}
+.stage{
+  flex:1;min-width:0;position:relative;overflow:hidden;
   background:
-    radial-gradient(60% 55% at 50% 45%, rgba(15,118,110,.18) 0%, rgba(15,118,110,0) 70%),
-    #090D0C;
+    radial-gradient(48% 58% at 50% 46%,color-mix(in srgb,var(--accent) 22%,transparent) 0%,transparent 70%),
+    var(--bg);
 }
-.device-emulator::before{ /* subtle grid */
-  content:'';position:absolute;inset:0;pointer-events:none;opacity:.35;
-  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:48px 48px;
-  -webkit-mask-image:radial-gradient(70% 60% at 50% 50%,#000 0%,transparent 75%);
-          mask-image:radial-gradient(70% 60% at 50% 50%,#000 0%,transparent 75%);
+.stage::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px);background-size:22px 22px;
+  -webkit-mask-image:radial-gradient(60% 65% at 50% 48%,#000 0%,transparent 80%);mask-image:radial-gradient(60% 65% at 50% 48%,#000 0%,transparent 80%);
 }
-.device-wrapper{position:relative;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:22px;transition:transform .1s linear;transform-origin:center center;padding:20px}
-
-/* ---------- IPHONE 15 PRO ---------- */
-.device-frame.iphone{
-  width:393px;height:852px;border-radius:54px;background:#2b2b2b;padding:10px;
-  box-shadow:inset 0 0 0 2px #58585a, inset 0 0 0 6px #000, 0 0 0 3px #454545,
-             0 40px 90px rgba(0,0,0,.65), 0 0 120px -40px var(--teal);
-  position:relative;z-index:10;flex-shrink:0;
+.caption{
+  position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;
+  font-size:12px;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums;
 }
-.device-frame.iphone::before{ /* Dynamic Island */
-  content:'';position:absolute;top:22px;left:50%;transform:translateX(-50%);
-  width:122px;height:36px;background:#000;border-radius:20px;z-index:30;pointer-events:none;
+.caption b{color:var(--txt-2);font-weight:500}
+.caption .dot{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6}
+
+/* ---------- DEVICE FRAMES ---------- */
+.frame{
+  position:absolute;left:50%;top:calc(50% - 12px);width:var(--fw);height:var(--fh);
+  transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center;
+  display:flex;flex-direction:column;opacity:0;transition:opacity .25s;
 }
-.btn-physical{position:absolute;background:#383838;border-radius:2px 0 0 2px;width:4px;box-shadow:inset -1px 0 1px rgba(255,255,255,.1);z-index:5}
-.btn-action{top:110px;left:-4px;height:26px}
-.btn-vol-up{top:155px;left:-4px;height:45px}
-.btn-vol-down{top:215px;left:-4px;height:45px}
-.btn-power{top:160px;right:-4px;height:80px;border-radius:0 2px 2px 0}
+.frame.ready{opacity:1}
+.screen{flex:1;min-height:0;position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--bottom-bg);isolation:isolate}
+.screen iframe{flex:1;min-height:0;width:100%;border:0;display:block;background:var(--bottom-bg)}
+.hw{position:absolute;display:none;border-radius:2px;background:linear-gradient(90deg,#2a2b2e,#5a5c61 50%,#2a2b2e)}
+.island,.punch,.cam{position:absolute;display:none;z-index:6;pointer-events:none}
+.chrome{display:none}
 
-/* ---------- OTHER DEVICES ---------- */
-.device-frame.samsung{width:384px;height:832px;border-radius:32px;background:#0d0d0d;padding:4px;box-shadow:0 0 0 2px #4a4a4a,0 40px 90px rgba(0,0,0,.6),0 0 120px -40px var(--teal);position:relative;flex-shrink:0}
-.device-frame.samsung::before{content:'';position:absolute;top:14px;left:50%;transform:translateX(-50%);width:11px;height:11px;background:#000;box-shadow:inset 0 0 0 1px #2a2a2a;border-radius:50%;z-index:30}
-.device-frame.ipad{width:820px;height:1100px;border-radius:26px;background:#2d2d2d;padding:12px;box-shadow:0 40px 90px rgba(0,0,0,.6);position:relative;flex-shrink:0}
-.device-frame.desktop{width:1280px;height:800px;border-radius:12px;background:#2d2d2d;padding:26px 4px 4px;box-shadow:0 40px 90px rgba(0,0,0,.6);position:relative;flex-shrink:0}
-.device-frame.desktop::before{content:'';position:absolute;top:9px;left:14px;width:9px;height:9px;background:#ff5f57;border-radius:50%;box-shadow:16px 0 0 #febc2e,32px 0 0 #28c840}
+/* System bars: the app runs in an iframe and cannot see the real safe-area insets,
+   so the frame paints the status bar and home indicator in the app's colours. */
+.sys-top{display:none;flex-shrink:0;align-items:center;justify-content:space-between;background:var(--status-bg);color:var(--status-fg);font-weight:600;letter-spacing:.1px;position:relative;z-index:2}
+.sys-icons{display:flex;align-items:center;gap:6px}
+.sys-icons svg{fill:currentColor;display:block}
+.sys-bottom{display:none;flex-shrink:0;background:var(--bottom-bg);position:relative}
+.sys-bottom::after{content:'';position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#111;opacity:.88}
 
-/* ---------- SCREEN ---------- */
-.device-screen{width:100%;height:100%;overflow:hidden;background:#fff;position:relative;box-sizing:border-box}
-.app-iframe{width:100%;height:100%;border:none;display:block;background:#fff}
-
-/* System bars: the app runs in an iframe and cannot read the real safe-area
-   insets, so the frame paints the status bar and home indicator itself. */
-.sys-top,.sys-bottom{position:absolute;left:0;right:0;z-index:25;pointer-events:none;display:none}
-.sys-top{
-  top:0;height:54px;background:var(--teal);color:#fff;
-  display:none;align-items:flex-end;justify-content:space-between;
-  padding:0 30px 9px;font-size:15px;font-weight:600;letter-spacing:.2px;
+/* iPhone 15 Pro — 393 x 852 screen */
+.frame.iphone{
+  --fw:417px;--fh:876px;padding:12px;border-radius:66px;background:#050505;
+  box-shadow:0 0 0 1.5px #8a8c91,0 0 0 4px #3b3c40,0 0 0 5px #1a1a1c,
+             inset 0 0 0 1px rgba(255,255,255,.06),0 50px 100px -20px rgba(0,0,0,.8),0 30px 60px -30px rgba(0,0,0,.9);
 }
-.sys-top .sys-icons{display:flex;align-items:center;gap:7px;font-size:13px}
-.sys-top .batt{font-size:15px}
-.sys-bottom{bottom:0;height:22px;background:#fff}
-.sys-bottom::after{content:'';position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:138px;height:5px;background:#0d0d0d;border-radius:3px;opacity:.85}
+.iphone .screen{border-radius:54px}
+.iphone .hw{display:block;width:5px;left:-9px;border-radius:2px 0 0 2px}
+.iphone .hw-1{top:118px;height:30px}
+.iphone .hw-2{top:176px;height:58px}
+.iphone .hw-3{top:248px;height:58px}
+.iphone .hw-4{left:auto;right:-9px;top:206px;height:92px;border-radius:0 2px 2px 0}
+.iphone .island{display:block;top:11px;left:50%;transform:translateX(-50%);width:124px;height:36px;border-radius:20px;background:#000}
+.iphone .island::after{content:'';position:absolute;right:14px;top:12px;width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#2a3550,#0a0d14 60%)}
+.iphone .sys-top{display:flex;height:54px;padding:4px 34px 0 46px;font-size:16px}
+.iphone .sys-icons{gap:6px}
+.iphone .sys-bottom{display:block;height:26px}
 
-.device-frame.iphone .device-screen{border-radius:44px;padding-top:54px;padding-bottom:22px}
-.device-frame.iphone .sys-top,
-.device-frame.iphone .sys-bottom{display:flex}
-
-.device-frame.samsung .device-screen{border-radius:28px;padding-top:34px;padding-bottom:18px}
-.device-frame.samsung .sys-top,
-.device-frame.samsung .sys-bottom{display:flex}
-.device-frame.samsung .sys-top{height:34px;padding:0 18px 6px;font-size:13px}
-.device-frame.samsung .sys-bottom{height:18px}
-.device-frame.samsung .sys-bottom::after{width:110px;height:4px;bottom:6px}
-
-.device-frame.ipad .device-screen{border-radius:14px}
-.device-frame.desktop .device-screen{border-radius:0 0 8px 8px}
-
-/* ---------- TOOLBAR ---------- */
-.device-tools{
-  display:flex;flex-direction:column;gap:14px;padding:14px 9px;
-  background:rgba(255,255,255,.05);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  border-radius:30px;border:1px solid var(--line);box-shadow:0 20px 40px -20px #000;
-  z-index:50;flex-shrink:0;
+/* Galaxy S23 Ultra — 384 x 832 screen, flatter and squarer */
+.frame.samsung{
+  --fw:398px;--fh:846px;padding:7px;border-radius:22px;background:#060606;
+  box-shadow:0 0 0 1.5px #55575c,0 0 0 3px #222326,inset 0 0 0 1px rgba(255,255,255,.05),
+             0 50px 100px -20px rgba(0,0,0,.8),0 30px 60px -30px rgba(0,0,0,.9);
 }
-.tool-btn{
-  width:42px;height:42px;border-radius:50%;border:1px solid var(--line);
-  background:rgba(255,255,255,.04);color:#C6D1CF;font-size:16px;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;transition:.18s;
-}
-.tool-btn:hover{background:var(--teal);border-color:var(--teal);color:#fff;transform:scale(1.07)}
-.tool-btn:active{transform:scale(.95)}
+.samsung .screen{border-radius:15px}
+.samsung .hw{display:block;width:4px;right:-7px;border-radius:0 2px 2px 0}
+.samsung .hw-1{top:170px;height:96px}
+.samsung .hw-2{top:292px;height:56px}
+.samsung .hw-3,.samsung .hw-4{display:none}
+.samsung .punch{display:block;top:11px;left:50%;transform:translateX(-50%);width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#232a3a,#000 65%);box-shadow:0 0 0 1.5px #000}
+.samsung .sys-top{display:flex;height:36px;padding:0 18px 0 22px;font-size:13px;font-weight:500}
+.samsung .sys-bottom{display:block;height:20px}
+.samsung .sys-bottom::after{width:108px;height:4px;bottom:7px;border-radius:2px}
 
-/* ---------- UTILS ---------- */
-.loading-screen{position:absolute;inset:0;background:#0B1211;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;color:#9FB0AD;font-size:13px;z-index:40;transition:opacity .5s}
-.loading-screen.hidden{opacity:0;pointer-events:none}
-.spinner{width:28px;height:28px;border:3px solid rgba(255,255,255,.12);border-top-color:var(--teal-lt);border-radius:50%;animation:spin 1s linear infinite}
+/* iPad Air 11" — 820 x 1180 screen */
+.frame.ipad{
+  --fw:860px;--fh:1220px;padding:20px;border-radius:42px;background:#0a0a0b;
+  box-shadow:0 0 0 2px #9a9ca1,0 0 0 4px #4a4b4f,inset 0 0 0 1px rgba(255,255,255,.05),
+             0 50px 100px -20px rgba(0,0,0,.8),0 30px 60px -30px rgba(0,0,0,.9);
+}
+.ipad .screen{border-radius:20px}
+.ipad .cam{display:block;top:7px;left:50%;transform:translateX(-50%);width:7px;height:7px;border-radius:50%;background:#1c2230}
+.ipad .hw{display:block;height:4px;top:-6px;border-radius:2px 2px 0 0}
+.ipad .hw-1{right:70px;width:56px}
+.ipad .hw-2,.ipad .hw-3,.ipad .hw-4{display:none}
+.ipad .sys-top{display:flex;height:26px;padding:0 24px;font-size:13px}
+.ipad .sys-bottom{display:block;height:22px}
+.ipad .sys-bottom::after{width:180px}
+
+/* Desktop browser window — 1280 x 800 viewport */
+.frame.desktop{
+  --fw:1280px;--fh:842px;border-radius:12px;background:#1C1D20;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 50px 100px -20px rgba(0,0,0,.8),0 30px 60px -30px rgba(0,0,0,.9);
+}
+.desktop .chrome{display:grid;grid-template-columns:1fr minmax(0,520px) 1fr;align-items:center;height:42px;padding:0 14px;flex-shrink:0;border-bottom:1px solid #000;background:#232427}
+.lights{display:flex;gap:8px}
+.lights span{width:12px;height:12px;border-radius:50%;background:#ff5f57}
+.lights span:nth-child(2){background:#febc2e}.lights span:nth-child(3){background:#28c840}
+.lights-wrap{display:flex;align-items:center;gap:18px;color:#6b6e75}
+.lights-wrap .i{width:15px;height:15px}
+.url{display:flex;align-items:center;justify-content:center;gap:7px;height:28px;border-radius:7px;background:#17181A;color:#C9CBD0;font-size:13px;white-space:nowrap;overflow:hidden}
+.url .i{width:12px;height:12px;color:#8b8e95}
+
+/* ---------- LOADER ---------- */
+.loader{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:var(--bottom-bg);color:#6b6f78;font-size:13px;font-weight:500;transition:opacity .4s}
+.loader.hidden{opacity:0;pointer-events:none}
+.loader .logo{width:56px;height:56px;border-radius:16px;font-size:24px}
+.spinner{width:22px;height:22px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--accent) 20%,transparent);border-top-color:var(--accent);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.flash-overlay{position:absolute;inset:0;background:#fff;z-index:100;opacity:0;pointer-events:none}
-.flash-anim{animation:flash .3s ease-out}
-@keyframes flash{0%{opacity:.8}100%{opacity:0}}
+.flash{position:absolute;inset:0;z-index:7;background:#fff;opacity:0;pointer-events:none}
+.flash.on{animation:flash .35s ease-out}
+@keyframes flash{from{opacity:.85}to{opacity:0}}
 
-@media (max-width:900px){
-  .control-panel{display:none!important}
-  .container{width:100vw;height:100vh}
-  .device-emulator{width:100vw;height:100vh;padding:0}
-  .device-wrapper{gap:14px}
+/* ---------- PANEL ---------- */
+.panel{
+  width:var(--panel-w);flex-shrink:0;border-left:1px solid var(--line);background:var(--surface);
+  display:flex;flex-direction:column;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#2a2c30 transparent;
 }
+body:not(.panel-open) .panel{display:none}
+.panel-body{padding:20px 22px;display:flex;flex-direction:column;gap:20px;flex:1}
+.panel-foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.panel h2{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.list{list-style:none;display:flex;flex-direction:column;gap:8px}
+.list li{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--txt-2);line-height:1.4}
+.list .i{width:15px;height:15px;margin-top:1.5px}
+.list-check .i{color:var(--accent-lt)}
+.list-phone .i{color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:12px;font-weight:500;color:var(--txt-2);padding:4px 9px;border-radius:6px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.note{display:flex;gap:10px;text-wrap:pretty;padding:12px 13px;border-radius:10px;font-size:12.5px;line-height:1.5;color:var(--txt-2);
+  background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent) 28%,transparent)}
+.note .i{width:15px;height:15px;margin-top:1px;color:var(--accent-lt)}
+.gh-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);font-size:13px;font-weight:500;color:var(--txt-2);transition:background .15s,color .15s}
+.gh-link:hover{background:rgba(255,255,255,.04);color:var(--txt)}
+.gh-link .i-fill{width:16px;height:16px;fill:currentColor}
+.gh-link .ext{margin-left:auto;width:14px;height:14px;color:var(--muted)}
+
+/* Narrow or short screens: the panel floats over the stage instead of taking a column. */
+@media (max-width:1180px),(max-height:660px){
+  .panel{position:absolute;top:10px;right:10px;bottom:10px;border:1px solid var(--line-2);border-radius:14px;z-index:20;
+    box-shadow:0 24px 60px -12px rgba(0,0,0,.7);max-height:calc(100% - 20px);height:max-content}
+}
+@media (max-width:1060px){ .brand p{display:none} }
+@media (max-width:900px){ .seg .lbl-long{display:none} .actions .group,.actions .sep{display:none} }
+
+/* ---------- PHONE: the app full-bleed under a slim header ---------- */
+@media (max-width:600px){
+  :root{--bar-h:50px}
+  .bar{grid-template-columns:minmax(0,1fr) auto;padding:0 8px 0 12px;gap:8px}
+  .logo{width:28px;height:28px;border-radius:8px;font-size:13px}
+  .seg,.caption,.panel,#btnPanel,.actions .gh,.actions .group,.actions .sep{display:none!important}
+  .brand p{display:block;font-size:12px}
+  .brand-text{flex-direction:column;align-items:flex-start;gap:0}
+  .brand h1{font-size:14px;line-height:1.2}
+  .btn-primary{height:32px;padding:0 11px}
+  .stage{background:var(--bottom-bg)}
+  .stage::before{display:none}
+  .frame{position:static;width:100%!important;height:100%!important;padding:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;transform:none!important;opacity:1}
+  .frame .screen{border-radius:0!important}
+  .hw,.island,.punch,.cam,.chrome,.sys-top,.sys-bottom{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:.01s!important}}
 </style>
 </head>
 <body>
-<div class="container">
-  <aside class="control-panel">
-    <div class="app-logo">Q</div>
-    <div class="app-title">QuickGo</div>
-    <div class="app-sub">E-commerce &amp; on-demand services</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+  <symbol id="i-fwd" viewBox="0 0 24 24"><path d="m12 5 7 7-7 7M5 12h14"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-reload" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.2"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M15 3v18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-4.5M12 8h.01"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-1.97c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></symbol>
+</svg>
 
-    <div class="section-title">Device</div>
-    <div class="device-grid">
-      <button class="device-btn active" data-device="iphone"><i class="fab fa-apple"></i> iPhone 15 Pro</button>
-      <button class="device-btn" data-device="samsung"><i class="fab fa-android"></i> S23 Ultra</button>
-      <button class="device-btn" data-device="ipad"><i class="fas fa-tablet-alt"></i> iPad Air</button>
-      <button class="device-btn" data-device="desktop"><i class="fas fa-desktop"></i> Desktop</button>
+<header class="bar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">Q</div>
+    <div class="brand-text"><h1>QuickGo</h1><p>E-commerce &amp; on-demand services</p></div>
+  </div>
+
+  <div class="seg" role="group" aria-label="Device">
+    <button type="button" data-device="iphone" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span>iPhone<span class="lbl-long"> 15 Pro</span></span></button>
+    <button type="button" data-device="samsung" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg><span>Galaxy<span class="lbl-long"> S23 Ultra</span></span></button>
+    <button type="button" data-device="ipad" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-tablet"/></svg><span>iPad<span class="lbl-long"> Air</span></span></button>
+    <button type="button" data-device="desktop" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg>Desktop</button>
+  </div>
+
+  <div class="actions">
+    <div class="group" role="toolbar" aria-label="App controls">
+      <button type="button" class="icon-btn" id="btnBack" aria-label="Back" title="Back"><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
+      <button type="button" class="icon-btn" id="btnHome" aria-label="Home" title="Home"><svg class="i" aria-hidden="true"><use href="#i-home"/></svg></button>
+      <button type="button" class="icon-btn" id="btnReload" aria-label="Reload" title="Reload"><svg class="i" aria-hidden="true"><use href="#i-reload"/></svg></button>
+      <button type="button" class="icon-btn" id="btnShot" aria-label="Screenshot" title="Screenshot (asks to capture this tab)"><svg class="i" aria-hidden="true"><use href="#i-camera"/></svg></button>
     </div>
+    <span class="sep" aria-hidden="true"></span>
+    <span class="gh"><a class="icon-btn" href="https://github.com/shaurya-8055/QUICKGO" target="_blank" rel="noopener" aria-label="Source on GitHub" title="Source on GitHub"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg></a></span>
+    <button type="button" class="icon-btn" id="btnPanel" aria-pressed="false" aria-controls="panel" aria-label="About this app" title="About this app"><svg class="i" aria-hidden="true"><use href="#i-panel"/></svg></button>
+    <a class="btn-primary" href="https://shaurya-8055.github.io/QUICKGO/" target="_blank" rel="noopener">Open app<svg class="i" aria-hidden="true"><use href="#i-ext"/></svg></a>
+  </div>
+</header>
 
-    <div class="section-title">What's live</div>
-    <ul class="feature-list">
-      <li><i class="fas fa-check"></i> Product catalog &amp; search</li>
-      <li><i class="fas fa-check"></i> Cart and checkout</li>
-      <li><i class="fas fa-check"></i> Service requests</li>
-      <li><i class="fas fa-check"></i> Order tracking</li>
-      <li><i class="fas fa-check"></i> User dashboard</li>
-      <li><i class="fas fa-check"></i> Technician management</li>
-    </ul>
-
-    <div class="section-title">Built with</div>
-    <div class="chips">
-      <span class="chip">Flutter</span><span class="chip">Node.js</span><span class="chip">MongoDB</span>
-      <span class="chip">JWT</span><span class="chip">Stripe</span><span class="chip">OneSignal</span>
+<div class="main">
+  <main class="stage" id="stage">
+    <div class="frame iphone" id="frame">
+      <span class="hw hw-1"></span><span class="hw hw-2"></span><span class="hw hw-3"></span><span class="hw hw-4"></span>
+      <span class="cam"></span>
+      <div class="chrome" aria-hidden="true">
+        <div class="lights-wrap"><div class="lights"><span></span><span></span><span></span></div>
+          <svg class="i"><use href="#i-back"/></svg><svg class="i"><use href="#i-fwd"/></svg></div>
+        <div class="url"><svg class="i"><use href="#i-lock"/></svg>shaurya-8055.github.io/QUICKGO</div>
+        <div></div>
+      </div>
+      <div class="screen">
+        <span class="island"></span><span class="punch"></span>
+        <div class="sys-top" aria-hidden="true">
+          <span class="clock">9:41</span>
+          <span class="sys-icons">
+            <svg width="18" height="12" viewBox="0 0 18 12"><rect y="8" width="3" height="4" rx=".9"/><rect x="5" y="5.5" width="3" height="6.5" rx=".9"/><rect x="10" y="3" width="3" height="9" rx=".9"/><rect x="15" width="3" height="12" rx=".9"/></svg>
+            <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.4c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .7C5.2.7 2.7 1.8.8 3.6L2 4.8a8.5 8.5 0 0 1 6-2.4zm0 3.3c1.4 0 2.7.5 3.7 1.4l1.2-1.2A7 7 0 0 0 8 4C6.1 4 4.4 4.7 3.1 5.9l1.2 1.2c1-.9 2.3-1.4 3.7-1.4zm0 3.3c-.6 0-1.2.2-1.6.6L8 11.3l1.6-1.7c-.4-.4-1-.6-1.6-.6z"/></svg>
+            <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2.3"/><path d="M25 4.3v4.4a2.3 2.3 0 0 0 0-4.4z" opacity=".45"/></svg>
+          </span>
+        </div>
+        <iframe id="app" title="QuickGo app"></iframe>
+        <div class="sys-bottom" aria-hidden="true"></div>
+        <div class="loader" id="loader" role="status"><div class="logo" aria-hidden="true">Q</div><div class="spinner" aria-hidden="true"></div><span>Loading QuickGo…</span></div>
+        <div class="flash" id="flash"></div>
+      </div>
     </div>
+    <div class="caption" aria-live="polite"><b id="capName">iPhone 15 Pro</b><span class="dot"></span><span id="capSize">393 × 852</span><span class="dot"></span><span id="capScale">100%</span></div>
+  </main>
 
-    <div class="panel-foot">
-      Demo build running against the live API.<br>
-      <a href="https://github.com/shaurya-8055/QUICKGO" target="_blank" rel="noopener">Source on GitHub</a>
+  <aside class="panel" id="panel" aria-label="About QuickGo">
+    <div class="panel-body">
+      <section><h2>What&#x27;s live</h2><ul class="list list-check"><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Product catalog &amp; search</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Cart and checkout</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Service requests</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Order tracking</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>User dashboard</span></li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Technician management</span></li></ul></section>
+      <section><h2>Built with</h2><div class="chips"><span class="chip">Flutter</span><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">JWT</span><span class="chip">Stripe</span><span class="chip">OneSignal</span></div></section>
+      <div class="panel-foot">
+      <div class="note"><svg class="i" aria-hidden="true"><use href="#i-info"/></svg><span>Demo build running against the live API.</span></div>
+      <a class="gh-link" href="https://github.com/shaurya-8055/QUICKGO" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-github"/></svg><span>Source on GitHub</span><svg class="i ext" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      </div>
     </div>
   </aside>
-
-  <main class="device-emulator">
-    <div class="device-wrapper" id="deviceWrapper">
-      <div class="device-frame iphone" id="deviceFrame">
-        <div class="btn-physical btn-action"></div>
-        <div class="btn-physical btn-vol-up"></div>
-        <div class="btn-physical btn-vol-down"></div>
-        <div class="btn-physical btn-power"></div>
-
-        <div class="device-screen">
-          <div class="sys-top">
-            <span id="sysClock">9:41</span>
-            <span class="sys-icons">
-              <i class="fas fa-signal"></i><i class="fas fa-wifi"></i><i class="fas fa-battery-full batt"></i>
-            </span>
-          </div>
-          <div class="sys-bottom"></div>
-          <div class="flash-overlay" id="flash"></div>
-          <div class="loading-screen" id="loadingScreen">
-            <div class="spinner"></div><div>Loading QuickGo…</div>
-          </div>
-          <iframe id="appIframe" class="app-iframe" src="https://shaurya-8055.github.io/QUICKGO/" onload="hideLoader()" title="QuickGo app"></iframe>
-        </div>
-      </div>
-
-      <div class="device-tools">
-        <button class="tool-btn" onclick="goBack()" title="Back"><i class="fas fa-arrow-left"></i></button>
-        <button class="tool-btn" onclick="goHome()" title="Home"><i class="fas fa-home"></i></button>
-        <button class="tool-btn" onclick="refreshApp()" title="Reload"><i class="fas fa-redo-alt"></i></button>
-        <button class="tool-btn" onclick="takeScreenshot()" title="Screenshot"><i class="fas fa-camera"></i></button>
-      </div>
-    </div>
-  </main>
 </div>
 
 <script>
-const devices = ['iphone','samsung','ipad','desktop'];
-const iframe = document.getElementById('appIframe');
-const homeUrl = "https://shaurya-8055.github.io/QUICKGO/";
+const HOME = "https://shaurya-8055.github.io/QUICKGO/", SLUG = "quickgo";
+const DEVICES = {
+  iphone:  {name:'iPhone 15 Pro',    size:'393 × 852'},
+  samsung: {name:'Galaxy S23 Ultra', size:'384 × 832'},
+  ipad:    {name:'iPad Air',         size:'820 × 1180'},
+  desktop: {name:'Desktop',          size:'1280 × 800'},
+};
+const $ = id => document.getElementById(id);
+const frame = $('frame'), stage = $('stage'), iframe = $('app'), loader = $('loader');
+const phoneMq = matchMedia('(max-width:600px)');
+let device = 'iphone';
 
-document.querySelectorAll('.device-btn').forEach(btn => {
-  btn.addEventListener('click', function () {
-    document.querySelectorAll('.device-btn').forEach(b => b.classList.remove('active'));
-    this.classList.add('active');
-    const frame = document.getElementById('deviceFrame');
-    devices.forEach(c => frame.classList.remove(c));
-    frame.classList.add(this.dataset.device);
-    const show = this.dataset.device === 'iphone' ? 'block' : 'none';
-    document.querySelectorAll('.btn-physical').forEach(b => b.style.display = show);
-    setTimeout(adjustFrameSize, 50);
-  });
+/* Loading: the listener is attached before src is set, so the load event cannot be missed;
+   a timeout hides the loader even if the event never comes. */
+let loadTimer;
+function hideLoader(){ clearTimeout(loadTimer); setTimeout(() => loader.classList.add('hidden'), 500); }
+function load(url){
+  loader.classList.remove('hidden');
+  clearTimeout(loadTimer); loadTimer = setTimeout(hideLoader, 12000);
+  iframe.src = url;
+}
+iframe.addEventListener('load', hideLoader);
+load(HOME);
+
+/* Back: the app is cross-origin, so use the tab's joint session history,
+   but only when the app itself has added entries (never leave this page). */
+const startLen = history.length;
+$('btnBack').onclick = () => { if (history.length > startLen) history.back(); };
+$('btnHome').onclick = () => load(HOME);
+$('btnReload').onclick = () => load(HOME); // cross-origin: the current in-app URL is not readable
+
+/* Screenshot: a cross-origin iframe can't be drawn to a canvas, so capture the tab
+   (the browser asks for permission) and crop to the device. */
+$('btnShot').onclick = async () => {
+  if (!navigator.mediaDevices?.getDisplayMedia) return;
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getDisplayMedia({video:{displaySurface:'browser'}, audio:false, preferCurrentTab:true});
+    const v = document.createElement('video'); v.muted = true; v.srcObject = stream; await v.play();
+    await new Promise(r => setTimeout(r, 300));
+    const r = frame.getBoundingClientRect(), k = v.videoWidth / innerWidth;
+    const c = document.createElement('canvas'); c.width = Math.round(r.width*k); c.height = Math.round(r.height*k);
+    c.getContext('2d').drawImage(v, r.left*k, r.top*k, c.width, c.height, 0, 0, c.width, c.height);
+    const a = document.createElement('a'); a.download = `${SLUG}-${device}.png`; a.href = c.toDataURL('image/png'); a.click();
+    const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
+  } catch (e) { /* user cancelled */ }
+  finally { stream?.getTracks().forEach(t => t.stop()); }
+};
+
+/* Device switcher */
+document.querySelectorAll('.seg button').forEach(b => b.onclick = () => setDevice(b.dataset.device));
+function setDevice(d){
+  device = d;
+  document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.device === d));
+  frame.className = 'frame ready ' + d;
+  $('capName').textContent = DEVICES[d].name; $('capSize').textContent = DEVICES[d].size;
+  fit();
+}
+
+/* Scale the frame to the stage so the whole device is always visible. */
+function fit(){
+  if (phoneMq.matches) return;
+  const fw = frame.offsetWidth, fh = frame.offsetHeight;
+  const s = Math.min((stage.clientWidth - 64) / fw, (stage.clientHeight - 80) / fh, 1);
+  frame.style.setProperty('--s', s.toFixed(4));
+  $('capScale').textContent = Math.round(s * 100) + '%';
+}
+
+/* Details panel: docked and open on roomy screens, a closed overlay on small ones. */
+const roomyMq = matchMedia('(min-width:1181px) and (min-height:661px)');
+function setPanel(open){
+  document.body.classList.toggle('panel-open', open);
+  $('btnPanel').setAttribute('aria-pressed', open);
+  fit();
+}
+$('btnPanel').onclick = () => setPanel(!document.body.classList.contains('panel-open'));
+roomyMq.addEventListener('change', e => setPanel(e.matches));
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !roomyMq.matches && document.body.classList.contains('panel-open')) setPanel(false);
 });
 
-function goHome(){ showLoader(); iframe.src = homeUrl; }
-function refreshApp(){ showLoader(); iframe.src = iframe.src; }
-function goBack(){ try { iframe.contentWindow.history.back(); } catch(e){ refreshApp(); } }
-function takeScreenshot(){
-  const flash = document.getElementById('flash');
-  flash.classList.add('flash-anim');
-  setTimeout(() => flash.classList.remove('flash-anim'), 300);
+function tick(){
+  const d = new Date(); const h = d.getHours() % 12 || 12;
+  frame.querySelector('.clock').textContent = h + ':' + String(d.getMinutes()).padStart(2, '0');
 }
-function showLoader(){ document.getElementById('loadingScreen').classList.remove('hidden'); }
-function hideLoader(){ setTimeout(() => document.getElementById('loadingScreen').classList.add('hidden'), 800); }
-
-function tickClock(){
-  const d = new Date();
-  let h = d.getHours() % 12; if (h === 0) h = 12;
-  document.getElementById('sysClock').textContent = h + ':' + String(d.getMinutes()).padStart(2,'0');
-}
-
-function adjustFrameSize(){
-  const wrapper = document.getElementById('deviceWrapper');
-  const container = document.querySelector('.device-emulator');
-  wrapper.style.transform = 'none';
-  const padding = window.innerWidth < 900 ? 20 : 60;
-  const scale = Math.min(
-    (container.clientWidth  - padding) / wrapper.offsetWidth,
-    (container.clientHeight - padding) / wrapper.offsetHeight,
-    1
-  );
-  wrapper.style.transform = `scale(${scale})`;
-}
-
-window.addEventListener('load', () => { tickClock(); adjustFrameSize(); hideLoader(); });
-setInterval(tickClock, 30000);
-let resizeTimer;
-window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(adjustFrameSize, 50); });
+tick(); setInterval(tick, 30000);
+new ResizeObserver(fit).observe(stage);
+setPanel(roomyMq.matches);
+setDevice('iphone');
 </script>
 </body>
 </html>
