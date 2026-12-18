@@ -61,7 +61,7 @@ class _AnimatedAdvancedReviewsSectionState
   bool _hasError = false;
   String _errorMessage = '';
 
-  ReviewSortOption _currentSort = ReviewSortOption.newest;
+  final ReviewSortOption _currentSort = ReviewSortOption.newest;
   ReviewFilterOption _currentFilter = ReviewFilterOption.all;
 
   // Pagination

@@ -29,6 +29,7 @@ class ProductDetailScreen extends StatefulWidget {
 
   const ProductDetailScreen(this.product, {super.key});
 
+  @override
   State<ProductDetailScreen> createState() => _ProductDetailScreenState();
 }
 
@@ -43,6 +44,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen>
   List<Review> _carouselReviews = [];
   Timer? _carouselTimer;
 
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     // Load reviews for carousel (first 5 dummy reviews)
@@ -99,7 +101,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen>
   late Animation<Offset> _slideAnimation;
   late Animation<double> _fadeAnimation;
 
-  PageController _pageController = PageController();
+  final PageController _pageController = PageController();
   int _currentImageIndex = 0;
   bool _isExpanded = false;
 

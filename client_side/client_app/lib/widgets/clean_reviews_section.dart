@@ -49,9 +49,9 @@ class _AdvancedReviewsSectionState extends State<AdvancedReviewsSection> {
   List<Review> _reviews = [];
   List<Review> _filteredReviews = [];
   ProductRating? _productRating;
-  bool _isLoading = false;
-  bool _hasError = false;
-  String _errorMessage = '';
+  final bool _isLoading = false;
+  final bool _hasError = false;
+  final String _errorMessage = '';
 
   ReviewSortOption _currentSort = ReviewSortOption.newest;
   ReviewFilterOption _currentFilter = ReviewFilterOption.all;

@@ -256,7 +256,6 @@ class _MyAddressPageState extends State<MyAddressPage> {
       ),
       floatingActionButton: FloatingActionButton(
         backgroundColor: AppColor.darkOrange,
-        child: const Icon(Icons.add),
         onPressed: () {
           setState(() {
             showForm = true;
@@ -265,6 +264,7 @@ class _MyAddressPageState extends State<MyAddressPage> {
           provider.clearAddressControllers();
         },
         tooltip: 'Add Address',
+        child: const Icon(Icons.add),
       ),
     );
   }

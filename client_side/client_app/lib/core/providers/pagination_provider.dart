@@ -7,7 +7,7 @@ class PaginationProvider extends ChangeNotifier {
   static const int _pageSize = 20; // Load 20 products per page
 
   List<Product> _allProducts = [];
-  List<Product> _displayedProducts = [];
+  final List<Product> _displayedProducts = [];
   bool _isLoading = false;
   bool _hasMoreData = true;
   int _currentPage = 0;

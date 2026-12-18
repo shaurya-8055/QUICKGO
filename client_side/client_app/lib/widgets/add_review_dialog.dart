@@ -27,7 +27,7 @@ class _AddReviewDialogState extends State<AddReviewDialog> {
   final _titleController = TextEditingController();
   final _commentController = TextEditingController();
   double _rating = 0;
-  List<File> _selectedImages = [];
+  final List<File> _selectedImages = [];
   final ImagePicker _picker = ImagePicker();
   bool _isSubmitting = false;
 
