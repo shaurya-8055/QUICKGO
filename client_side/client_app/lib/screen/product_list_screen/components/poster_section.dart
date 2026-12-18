@@ -11,7 +11,7 @@ class PosterSection extends StatefulWidget {
   const PosterSection({super.key});
 
   @override
-  _PosterSectionState createState() => _PosterSectionState();
+  State<PosterSection> createState() => _PosterSectionState();
 }
 
 class _PosterSectionState extends State<PosterSection>
@@ -238,7 +238,7 @@ class _PosterSectionState extends State<PosterSection>
                                         )
                                       else
                                         Container(
-                                          key: ValueKey('empty_${index}'),
+                                          key: ValueKey('empty_$index'),
                                           color: Colors.transparent,
                                         ),
                                     ],
