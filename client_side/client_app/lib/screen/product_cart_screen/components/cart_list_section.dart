@@ -27,11 +27,8 @@ class CartListSection extends StatelessWidget {
             // Try to reconstruct Product from cartItem
             Product? product;
             try {
-              if (cartItem.productDetails != null &&
-                  cartItem.productDetails is String) {
-                final map = json.decode(cartItem.productDetails);
-                product = Product.fromJson(map);
-              }
+              final map = json.decode(cartItem.productDetails);
+              product = Product.fromJson(map);
             } catch (_) {}
             if (product != null) {
               Navigator.push(

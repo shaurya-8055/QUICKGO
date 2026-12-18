@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 
 import '../models/product.dart';
 import '../screen/product_details_screen/product_detail_screen.dart';
-import '../utility/animation/open_container_wrapper.dart';
 import '../screen/product_cart_screen/provider/cart_provider.dart';
 import 'optimized_product_card.dart';
 

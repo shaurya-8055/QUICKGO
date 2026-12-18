@@ -63,8 +63,7 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (context) => PaginationProvider()),
         ChangeNotifierProvider(create: (context) => NotificationsProvider()),
         ChangeNotifierProvider(create: (context) => UserProvider()),
-        ChangeNotifierProvider(
-            create: (context) => ProfileProvider(context.dataProvider)),
+        ChangeNotifierProvider(create: (context) => ProfileProvider()),
         ChangeNotifierProvider(
             create: (context) =>
                 ProductByCategoryProvider(context.dataProvider)),
