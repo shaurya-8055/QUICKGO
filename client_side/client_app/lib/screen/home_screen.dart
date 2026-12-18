@@ -27,9 +27,6 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int newIndex = 0;
-  bool _showBottomBar = true;
-
-  // Removed: _setBottomBarVisible (now handled in _HomeScreenScaffold)
 
   @override
   Widget build(BuildContext context) {

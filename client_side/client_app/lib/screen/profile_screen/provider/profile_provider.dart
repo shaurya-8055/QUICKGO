@@ -1,12 +1,9 @@
-import '../../../core/data/data_provider.dart';
-import '../../../utility/constants.dart';
 import '../../../utility/snack_bar_helper.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:get_storage/get_storage.dart';
 import '../../../models/address.dart';
 
 class ProfileProvider extends ChangeNotifier {
-  final DataProvider _dataProvider;
   final box = GetStorage();
 
   final GlobalKey<FormState> addressFormKey = GlobalKey<FormState>();
@@ -24,7 +21,7 @@ class ProfileProvider extends ChangeNotifier {
   static const String ADDRESSES_KEY = 'user_addresses';
   static const String SELECTED_ADDRESS_KEY = 'selected_address_index';
 
-  ProfileProvider(this._dataProvider) {
+  ProfileProvider() {
     retrieveSavedAddresses();
   }
 

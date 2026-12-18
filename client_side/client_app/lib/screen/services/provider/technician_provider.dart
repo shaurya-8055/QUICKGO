@@ -1,6 +1,4 @@
 import 'package:flutter/foundation.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
 import '../../../models/technician.dart';
 import '../../../models/api_response.dart';
 import '../../../services/http_services.dart';

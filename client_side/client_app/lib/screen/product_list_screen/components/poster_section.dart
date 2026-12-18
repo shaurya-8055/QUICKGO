@@ -1,5 +1,3 @@
-import 'package:client_app/utility/extensions.dart';
-import 'package:get/get.dart';
 import 'dart:async';
 
 import '../../../core/data/data_provider.dart';
@@ -8,7 +6,6 @@ import 'package:provider/provider.dart';
 
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'dart:ui' as ui;
-import '../../product_details_screen/product_detail_screen.dart';
 
 class PosterSection extends StatefulWidget {
   const PosterSection({super.key});

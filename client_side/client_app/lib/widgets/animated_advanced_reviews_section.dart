@@ -668,42 +668,6 @@ class _AnimatedAdvancedReviewsSectionState
     );
   }
 
-  String _getFilterLabel(ReviewFilterOption option) {
-    switch (option) {
-      case ReviewFilterOption.all:
-        return 'All Reviews';
-      case ReviewFilterOption.fiveStar:
-        return '5 Stars';
-      case ReviewFilterOption.fourStar:
-        return '4 Stars';
-      case ReviewFilterOption.threeStar:
-        return '3 Stars';
-      case ReviewFilterOption.twoStar:
-        return '2 Stars';
-      case ReviewFilterOption.oneStar:
-        return '1 Star';
-      case ReviewFilterOption.withImages:
-        return 'With Images';
-      case ReviewFilterOption.verified:
-        return 'Verified Purchase';
-    }
-  }
-
-  String _getSortLabel(ReviewSortOption option) {
-    switch (option) {
-      case ReviewSortOption.newest:
-        return 'Newest First';
-      case ReviewSortOption.oldest:
-        return 'Oldest First';
-      case ReviewSortOption.highest:
-        return 'Highest Rating';
-      case ReviewSortOption.lowest:
-        return 'Lowest Rating';
-      case ReviewSortOption.helpful:
-        return 'Most Helpful';
-    }
-  }
-
   void _showAddReviewDialog() {
     showDialog(
       context: context,

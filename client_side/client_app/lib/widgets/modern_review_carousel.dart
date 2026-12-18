@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import '../models/review.dart';
-import 'enhanced_review_card.dart';
 import 'dart:async';
 
 class ModernReviewCarousel extends StatefulWidget {
